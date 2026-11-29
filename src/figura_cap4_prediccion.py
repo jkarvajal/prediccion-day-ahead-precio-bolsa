@@ -36,7 +36,7 @@ NEGRO = "#111111"     # Precio real observado
 BANDA = (22 / 255, 163 / 255, 74 / 255, 0.15)  # rgba(22,163,74,0.15)
 
 FECHA_OBJETIVO = "2026-03-28"
-PICO_INI, PICO_FIN = 17.5, 22.5
+PICO_INI, PICO_FIN = 17.5, 21.5
 
 
 def _serie_horaria(fila, prefijo):
@@ -93,7 +93,8 @@ def generar() -> Path:
     handles, labels = ax.get_legend_handles_labels()
     handles.append(mpatches.Patch(color="crimson", alpha=0.12))
     labels.append("Franja pico (18 a 21 h)")
-    ax.legend(handles, labels, fontsize=8.5, ncol=2, loc="upper left")
+    ax.legend(handles, labels, fontsize=8.5, ncol=3, loc="upper center",
+              bbox_to_anchor=(0.5, -0.16), frameon=False)
 
     fig.tight_layout()
 

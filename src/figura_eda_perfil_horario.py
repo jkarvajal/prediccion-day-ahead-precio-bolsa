@@ -22,10 +22,10 @@ def generar():
     h = df["hora"].to_numpy()
 
     fig, ax = plt.subplots(figsize=(10, 5))
-    picos = df.loc[df["es_hora_pico"] == 1, "hora"]
-    if not picos.empty:
-        ax.axvspan(picos.min() - 0.5, picos.max() + 0.5, color=BANDA_PICO,
-                   alpha=0.15, zorder=0, label="Horas pico (18 a 21 h)")
+    # Franja pico 18 a 21 h (banda fija 17.5-21.5, coherente con el resto del
+    # documento y el dashboard; no se usa la columna es_hora_pico, que marca 18-22).
+    ax.axvspan(17.5, 21.5, color=BANDA_PICO,
+               alpha=0.15, zorder=0, label="Horas pico (18 a 21 h)")
 
     ax.plot(h, df["precio_promedio"], color=COLOR_PRIMARIO, lw=2.4, marker="o",
             ms=4, label="Promedio")
