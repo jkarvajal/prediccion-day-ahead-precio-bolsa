@@ -13,8 +13,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from config import (OUTPUTS_DIR, FIGURES_DIR, MEDIA_LATEX_DIR,
-                    COLOR_PRIMARIO, COLOR_RESALTADO)
+from config import OUTPUTS_DIR, FIGURES_DIR, MEDIA_LATEX_DIR
+
+# Paleta academica: regimen calmo en azul pizarra, volatil en ladrillo.
+CALMO = "#2E4053"
+VOLATIL = "#9C4A33"
 
 COL_CALMO = "calmo (<300)"
 COL_VOLATIL = "volatil (>=300)"
@@ -31,15 +34,16 @@ def generar():
 
     fig, ax = plt.subplots(figsize=(10, 5.5))
     ax.barh([i + alto / 2 for i in y], pivote[COL_CALMO], alto,
-            label="Régimen calmo (menor a 300)", color=COLOR_PRIMARIO)
+            label="Régimen calmo (menor a 300)", color=CALMO)
     ax.barh([i - alto / 2 for i in y], pivote[COL_VOLATIL], alto,
-            label="Régimen volátil (300 o más)", color=COLOR_RESALTADO)
+            label="Régimen volátil (300 o más)", color=VOLATIL)
     ax.set_yticks(list(y))
     ax.set_yticklabels(etiquetas, fontsize=9)
     ax.set_xlabel("MAE ($/kWh)")
     ax.set_title("Desempeño por régimen de precio (MAE)")
     ax.grid(axis="x", alpha=0.3)
-    ax.legend(loc="lower right", fontsize=9)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2,
+              fontsize=9, frameon=False)
     fig.tight_layout()
 
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)

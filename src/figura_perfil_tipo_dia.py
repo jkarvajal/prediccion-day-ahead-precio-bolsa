@@ -29,12 +29,14 @@ MEDIA_LATEX = Path(r"D:\Claude\Paper Latex\workspace\media")
 
 PICO_INI, PICO_FIN = 17.5, 21.5
 
-# Un color por tipo de dia; el habil se resalta (mas grueso).
+# Color + estilo de linea + marcador por tipo de dia, para distinguirlos tambien
+# sin color (accesibilidad para daltonismo): habil es linea punteada sin marcador
+# y domingo usa la misma linea punteada con marcador cuadrado.
 ESTILOS = {
-    "habil":   ("Hábil",   COLOR_PRIMARIO,    "-",   2.6),
-    "sabado":  ("Sábado",  COLOR_SECUNDARIO,  "-",   2.0),
-    "domingo": ("Domingo", COLOR_RESALTADO,   "--",  2.0),
-    "festivo": ("Festivo", COLOR_CUATERNARIO, "-.",  2.0),
+    "habil":   ("Hábil",   COLOR_PRIMARIO,    ":",   2.6, ""),
+    "sabado":  ("Sábado",  COLOR_SECUNDARIO,  "-",   2.0, "o"),
+    "domingo": ("Domingo", COLOR_RESALTADO,   ":",   2.0, "s"),
+    "festivo": ("Festivo", COLOR_CUATERNARIO, "-.",  2.0, "o"),
 }
 
 
@@ -46,11 +48,11 @@ def generar() -> Path:
     fig, ax = plt.subplots(figsize=(10, 4.8))
     ax.axvspan(PICO_INI, PICO_FIN, color=BANDA_PICO, alpha=0.15, zorder=0)
 
-    for tipo, (etiqueta, color, estilo, grosor) in ESTILOS.items():
+    for tipo, (etiqueta, color, estilo, grosor, marcador) in ESTILOS.items():
         if tipo in perfil.index:
             y = [perfil.loc[tipo, h] for h in range(24)]
-            ax.plot(horas, y, color=color, lw=grosor, ls=estilo, marker="o",
-                    ms=3.5, label=etiqueta, zorder=3)
+            ax.plot(horas, y, color=color, lw=grosor, ls=estilo, marker=marcador,
+                    ms=4, label=etiqueta, zorder=3)
 
     ax.set_xticks(range(0, 24, 2))
     ax.set_xlabel("Hora del día")

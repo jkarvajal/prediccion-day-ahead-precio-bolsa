@@ -21,15 +21,15 @@ RAIZ = Path(__file__).resolve().parents[1]
 FIGURAS_DIR = RAIZ / "reports" / "figures"
 MEDIA_LATEX = Path(r"D:\Claude\Paper Latex\workspace\media")
 
-# Paleta Okabe-Ito: azul para predictoras, verde para objetivos, bermellon para
-# el corte cronologico.
-MORADO = "#0072B2"
-TEAL = "#009E73"
-MORADO_CLARO = "#dcebf5"
-TEAL_CLARO = "#d7efe7"
-GRIS = "#444444"
-GRIS_CLARO = "#8a8a8a"
-BERMELLON = "#D55E00"
+# Paleta academica (sobria): azul pizarra para predictoras, teal apagado para
+# objetivos, ladrillo apagado para el corte cronologico.
+MORADO = "#2E4053"
+TEAL = "#3F6E63"
+MORADO_CLARO = "#E7ECF1"
+TEAL_CLARO = "#E6EEEB"
+GRIS = "#3A3A3A"
+GRIS_CLARO = "#8A8A8A"
+BERMELLON = "#9C4A33"
 
 
 def _caja(ax, x, y, w, h, color_borde, color_relleno):
@@ -83,18 +83,19 @@ def generar() -> Path:
     ax.text(7.85, 4.85, "Objetivos (día siguiente D+1)", ha="center", va="center",
             fontsize=12, fontweight="bold", color=TEAL)
 
-    # 24 celdas horarias (2 filas de 12).
-    cw, ch, gap = 0.26, 0.3, 0.025
-    x_start = 6.25
-    y_fila1, y_fila2 = 3.95, 3.55
-    for j in range(12):
-        ax.add_patch(Rectangle((x_start + j * (cw + gap), y_fila1), cw, ch,
+    # 24 celdas horarias en una sola fila.
+    cw, ch, gap = 0.122, 0.22, 0.016
+    x_start = 6.28
+    y_fila = 3.85
+    for j in range(24):
+        ax.add_patch(Rectangle((x_start + j * (cw + gap), y_fila), cw, ch,
                      facecolor="white", edgecolor=TEAL, lw=0.8, zorder=3))
-        ax.add_patch(Rectangle((x_start + j * (cw + gap), y_fila2), cw, ch,
-                     facecolor="white", edgecolor=TEAL, lw=0.8, zorder=3))
-    ax.text(6.25, 4.3, "h00", ha="left", va="center", fontsize=7.5, color=GRIS)
-    ax.text(9.6, 3.4, "h23", ha="right", va="center", fontsize=7.5, color=GRIS)
-    ax.text(7.85, 3.12, "24 objetivos horarios (precio de cada hora)",
+    x_fin = x_start + 24 * (cw + gap) - gap
+    ax.text(x_start, y_fila + 0.33, "h00", ha="left", va="center",
+            fontsize=7.5, color=GRIS)
+    ax.text(x_fin, y_fila + 0.33, "h23", ha="right", va="center",
+            fontsize=7.5, color=GRIS)
+    ax.text(7.85, 3.45, "24 objetivos horarios (precio de cada hora)",
             ha="center", va="center", fontsize=8.6, color="#2b2b2b")
 
     # Objetivo agregado.
