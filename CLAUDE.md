@@ -65,7 +65,7 @@ D:\Claude\Paper Latex\workspace\         <- directorio EXTERNO (editor LaTeX loc
 - Cap. 4 "De los resultados al producto: comunicacion y despliegue" (obj 4, dashboard)
 - Cap. 5 "Discusion" (Fase 3 -- ya en ambas fuentes)
 - Conclusiones, Recomendaciones, Limitaciones
-- Referencias: 33 entradas (bibliografía manual con `\bibitem`; APA 7 estricto)
+- Referencias: 36 entradas (bibliografía manual con `\bibitem`; APA 7 estricto)
 
 ---
 
