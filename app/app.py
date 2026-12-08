@@ -903,8 +903,8 @@ with tab_expl:
         )
         st.plotly_chart(estilo_grafico(fig_full, PLANTILLA, 420), use_container_width=True)
 
-        # --- 7. Histograma de precio por hora ---
-        st.markdown("**7. Histograma de frecuencias por hora**")
+        # --- 3. Histograma de precio por hora ---
+        st.markdown("**3. Histograma de frecuencias por hora**")
         st.caption("Distribución de precios para cada hora del día. Las barras muestran con qué frecuencia el precio cayó en cada rango.")
         _hora_hist = st.select_slider(
             "Selecciona una hora para ver su histograma:",
@@ -1032,8 +1032,8 @@ with tab_expl:
             )
             st.plotly_chart(estilo_grafico(fig_td_box, PLANTILLA, 440), use_container_width=True)
 
-            # --- 5. Perfil horario por tipo de día ---
-            st.markdown("**5. Perfil horario por tipo de día (mediana)**")
+            # --- 3. Perfil horario por tipo de día ---
+            st.markdown("**3. Perfil horario por tipo de día (mediana)**")
             st.caption("Mediana del precio a lo largo del día para cada tipo de jornada.")
             _perfil_td = (
                 larga_agg.groupby(["Tipo de día", "hora"])["precio"]
