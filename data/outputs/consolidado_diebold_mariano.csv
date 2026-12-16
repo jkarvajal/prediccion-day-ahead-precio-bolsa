@@ -1,0 +1,15 @@
+estrategia,criterio,DM_stat,p_value,significativo_5pct,favorece
+Lasso horario,MAE,13.634,0.0,True,persistencia
+Lasso horario,RMSE,-6.166,0.0,True,estrategia
+Aprendizaje residual,MAE,5.816,0.0,True,persistencia
+Aprendizaje residual,RMSE,-12.317,0.0,True,estrategia
+Modelo de dos etapas,MAE,18.621,0.0,True,persistencia
+Modelo de dos etapas,RMSE,-6.198,0.0,True,estrategia
+Segmentacion por tipo de dia,MAE,10.437,0.0,True,persistencia
+Segmentacion por tipo de dia,RMSE,-7.954,0.0,True,estrategia
+Hibrido con correccion en horas pico,MAE,0.306,0.7593,False,persistencia
+Hibrido con correccion en horas pico,RMSE,-5.509,0.0,True,estrategia
+Prophet,MAE,102.327,0.0,True,persistencia
+Prophet,RMSE,43.456,0.0,True,persistencia
+LSTM,MAE,14.399,0.0,True,persistencia
+LSTM,RMSE,2.7,0.0069,True,persistencia
