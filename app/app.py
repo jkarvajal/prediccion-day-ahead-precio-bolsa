@@ -1681,9 +1681,11 @@ with tab_desemp:
     st.markdown("**8. Significancia estadística: test de Diebold-Mariano**")
     st.caption(
         "El test DM evalúa si la diferencia de error entre dos estrategias es "
-        "estadísticamente significativa (p < 0.05). "
+        "estadísticamente significativa al nivel del 5 por ciento. "
         "Un estadístico positivo favorable a 'estrategia' indica que esa estrategia "
-        "supera a la persistencia en ese criterio."
+        "supera a la persistencia en ese criterio. "
+        "La significancia se reporta al nivel del 5 por ciento; los valores p son "
+        "nominales, sin corrección por autocorrelación."
     )
     _dm = load_diebold_mariano()
     if _dm.empty:
@@ -1694,8 +1696,7 @@ with tab_desemp:
                              "Significativo (5%)", "Favorece"]
         _dm_disp["Significativo (5%)"] = _dm_disp["Significativo (5%)"].map(
             {True: "Si", False: "No"})
-        _dm_disp["p-valor"] = _dm_disp["p-valor"].apply(
-            lambda v: f"< 0.001" if v < 0.001 else f"{v:.3f}")
+        _dm_disp = _dm_disp.drop(columns=["p-valor"])
         _dm_disp["DM stat"] = _dm_disp["DM stat"].apply(lambda v: f"{v:.3f}")
         st.dataframe(
             _dm_disp,
@@ -1706,7 +1707,6 @@ with tab_desemp:
                 "Estrategia": st.column_config.TextColumn(width="medium"),
                 "Criterio": st.column_config.TextColumn(width="small"),
                 "DM stat": st.column_config.TextColumn(width="small"),
-                "p-valor": st.column_config.TextColumn(width="small"),
                 "Significativo (5%)": st.column_config.TextColumn(width="small"),
                 "Favorece": st.column_config.TextColumn(width="medium"),
             },
